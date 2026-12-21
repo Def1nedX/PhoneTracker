@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Трекер телефона</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">{"imports":{"three":"/three.module.js"}}</script>
+  <script type="module" src="/viewer.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Трекер телефона</h1>
+    <span id="state" role="status">Подключение…</span>
+    <span>Вход: <b id="fps">0</b> Гц</span>
+    <button id="play" class="accent">Настольный теннис</button>
+    <button id="center">К телефону</button>
+    <button id="clear">Очистить траекторию</button>
+    <button id="debug" aria-controls="metrics" aria-expanded="false">Диагностика</button>
+  </header>
+  <main>
+    <canvas aria-label="Трекер и настольный теннис в 3D"></canvas>
+    <section id="training" hidden aria-label="Тренировка с роботом">
+      <div id="hud" hidden>
+        <div class="score"><span>Подачи <b id="serves"></b></span><span>Касания <b id="hits"></b></span><span>На стол <b id="returns"></b></span><span>Серия <b id="streak"></b></span></div>
+        <div id="hint" role="status"></div>
+        <div id="speeds"></div>
+        <div class="actions"><button id="pause">Пауза</button><button id="calibrate">Центр</button><button id="stop">Итоги</button></div>
+      </div>
+      <div id="setup" class="card">
+        <small id="phase">6DOF / ТРЕНИРОВКА</small>
+        <h2 id="heading">Подачи робота</h2>
+        <div id="summary" hidden><p id="result"></p><canvas id="map" width="220" height="180" aria-label="Карта отскоков после удара"></canvas><small>ДАЛЬНЯЯ ПОЛОВИНА</small></div>
+        <form id="options"></form>
+        <p id="instructions">Освободи место, крепко держи телефон вертикально экраном к себе. Замри в центре на 0,3 с. После отскока сделай короткое движение от себя.</p>
+        <p id="ready" role="status"></p>
+        <button id="start" class="accent">Задать центр и начать</button>
+        <button id="again">Новая серия</button>
+        <button id="defaults">Сброс настроек</button>
+      </div>
+    </section>
+    <output id="metrics" hidden></output>
+  </main>
+  <footer>
+    <span id="coords"><b>X</b> — &nbsp; <b>Y</b> — &nbsp; <b>Z</b> — м</span>
+    <span>Сетка 10 см · След 5 с</span>
+    <span>ЛКМ — вращение · ПКМ — сдвиг · Колесо — масштаб</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+<network-security-config>
+    <!-- ws:// is restricted to RFC1918 addresses by the connection UI. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

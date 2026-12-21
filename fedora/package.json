@@ -1,0 +1,11 @@
+{
+  "name": "phone-tracker-fedora",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node server.mjs" },
+  "dependencies": {
+    "three": "0.180.0",
+    "ws": "^8.18.3"
+  }
+}
