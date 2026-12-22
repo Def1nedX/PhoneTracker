@@ -21,6 +21,7 @@ class CameraRenderer(
     val rotation: () -> Int,
     val error: (String) -> Unit
 ) : GLSurfaceView.Renderer {
+    @Volatile var observeFrame: ((com.google.ar.core.Frame) -> Unit)? = null
     private val restarting = AtomicBoolean(true)
     private var failed = false
     private var registered: Session? = null
@@ -152,6 +153,7 @@ class CameraRenderer(
             if (frame.hasDisplayGeometryChanged()) updateUv = true
             if (frame.timestamp == 0L) return
             val origin = tracker.accept(frame)
+            observeFrame?.invoke(frame)
             if (updateUv) {
                 quad.rewind()
                 uv.rewind()

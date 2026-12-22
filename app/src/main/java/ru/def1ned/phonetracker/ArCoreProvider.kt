@@ -34,8 +34,12 @@ internal class ArCoreProvider(
             field = value
             if (running) fusion.start(value)
         }
+    val hasSession get() = tracker.session != null
     val current get() = tracker.current
     val catalog get() = tracker.catalog
+    fun observeFrames(observer: ((com.google.ar.core.Frame) -> Unit)?) {
+        renderer.observeFrame = observer
+    }
     override val latest get() = fusion.latest
 
     override fun start(): Boolean {

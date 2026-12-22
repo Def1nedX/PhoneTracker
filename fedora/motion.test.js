@@ -76,6 +76,23 @@ test('stable calibration handles opposite quaternion signs and applies local off
   assert.equal(m.anchor(500),null);
 });
 
+test('30 Hz visual tracking needs twelve still poses in the same epoch for grip calibration', () => {
+  const m = new Motion();
+  const add = (i, epoch) => m.push(pose(i * 1000 / 30, i + 1, epoch), i * 1000 / 30);
+  for (let i = 0; i < 11; i++) add(i, 1);
+  assert.equal(m.anchor(334), null);
+  add(11, 1);
+  assert.ok(m.anchor(367));
+  const before = m.latest;
+  m.push({ tracking_state: 'PAUSED', position: null, orientation: null }, 400);
+  for (let i = 13; i < 24; i++) add(i, 2);
+  assert.equal(m.anchor(767), null);
+  assert.notEqual(before.segment, m.latest.segment);
+  assert.equal(m.at(400), null);
+  add(24, 2);
+  assert.ok(m.anchor(800));
+});
+
 function windowOfPoses(skip = [], edit = () => {}) {
   const m = new Motion();
   for (let i = 0; i <= 60; i++) {

@@ -92,9 +92,11 @@ export class Motion {
       position.add(a.position);
       const s = q.dot(b.quaternion) < 0 ? -1 : 1;
       quaternion.set(quaternion.x+s*q.x, quaternion.y+s*q.y, quaternion.z+s*q.z, quaternion.w+s*q.w);
-      if (b.time - a.time >= 300) {
-        const count = this.frames.length - i;
-        if (count < 12 || missing > Math.min(6, Math.ceil(count * .08))) return null;
+      // At 30 Hz the first 300 ms contain only 10–11 samples. Keep checking
+      // earlier frames in this same still segment until both minima are met.
+      const count = this.frames.length - i;
+      if (b.time - a.time >= 300 && count >= 12) {
+        if (missing > Math.min(6, Math.ceil(count * .08))) return null;
         return { position: position.divideScalar(count), quaternion: quaternion.normalize() };
       }
     }

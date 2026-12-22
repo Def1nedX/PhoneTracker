@@ -9,7 +9,9 @@ internal interface TrackingProvider<out Sample> : AutoCloseable {
 }
 
 internal enum class TrackingMode(val label: String) {
+    SCENE("Сцена · до 60 FPS"),
     ARCORE_IMU("ARCore + IMU"),
     ARCORE("Только ARCore"),
-    IMU("Только IMU")
+    IMU("Только IMU"),
+    APRILTAG("Camera2 + AprilTag")
 }

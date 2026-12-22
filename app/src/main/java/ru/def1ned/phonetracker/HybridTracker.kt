@@ -5,7 +5,7 @@ import android.hardware.*
 import android.os.*
 import kotlin.math.roundToInt
 
-private class Rate {
+internal class Rate {
     private var start = 0L
     private var count = 0
     private var last = 0L
@@ -51,7 +51,11 @@ class HybridTracker(context: Context, private val send: (PoseData) -> Unit) {
         }
     }
 
-    fun close() { stop(); thread.quitSafely() }
+    fun close(after: (() -> Unit)? = null) {
+        stop()
+        if (after != null) handler.post(after)
+        thread.quitSafely()
+    }
 
     fun accept(fix: VisualFix) {
         val s = stream ?: return

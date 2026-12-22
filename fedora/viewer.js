@@ -11,7 +11,8 @@ const coords = document.querySelector('#coords');
 const emptyCoords = coords.innerHTML;
 const sensorReadout = document.createElement('span');
 coords.before(sensorReadout);
-sensorReadout.append('androidSensorPose · ', coords);
+const reference = document.createTextNode('');
+sensorReadout.append(reference, coords);
 const fullscreen = document.createElement('button');
 function fullscreenLabel() {
   fullscreen.textContent = document.fullscreenElement ? 'Выйти из полного экрана' : 'Полный экран';
@@ -157,6 +158,8 @@ function updateReadout() {
   if (pendingStatus === null) return;
   if (state.textContent !== pendingStatus) state.textContent = pendingStatus;
   state.classList.toggle('live', tracking);
+  const source = telemetry.reason?.startsWith('APRILTAG') ? 'Camera2 · сцена' : 'androidSensorPose';
+  reference.data = tracking ? source + ' · ' : '';
   const p = phone.position;
   coords.innerHTML = tracking
     ? `<b>X</b> ${p.x.toFixed(3)} &nbsp; <b>Y</b> ${p.y.toFixed(3)} &nbsp; <b>Z</b> ${p.z.toFixed(3)} м`
@@ -187,7 +190,8 @@ function receive(frame) {
   last = now;
   arrivals.push(now);
   const mode = frame.tracking_state;
-  const label = frame.quality === 'INERTIAL_ONLY' ? 'Только IMU' : frame.predicted ? 'ARCore + IMU прогноз' : 'Отслеживание';
+  const source = frame.reason?.startsWith('APRILTAG') ? 'Camera2' : 'ARCore';
+  const label = frame.quality === 'INERTIAL_ONLY' ? 'Только IMU' : frame.predicted ? `${source} + IMU прогноз` : 'Отслеживание';
   status(sample ? label : mode === 'TRACKING' ? 'Нет надёжной позы' : labels.get(mode) ?? mode, !!sample);
   if (!sample) return;
   const p = sample.position;
